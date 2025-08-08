@@ -1,8 +1,8 @@
- Deployment Instructions: My Azure Honeypot with Sentinel Integration
 
-This is a documentation of a hands-on project where I created a honeypot on Microsoft Azure, configured log forwarding to Microsoft Sentinel, enriched the logs with geolocation data, and visualized attack sources on a map. Through this project, I gained valuable experience in working with cloud infrastructure, SIEM tools, and log analysis using KQL.
-
+Azure Honeypot Project: Threat Detection and Visualization with Microsoft Sentinel
 ---
+
+This project demonstrates the deployment of a honeypot virtual machine on Microsoft Azure, integration with Microsoft Sentinel for log collection, and the use of geolocation data to enrich and visualize brute-force login attempts. The goal was to simulate real-world attack scenarios and develop practical experience with cloud-based threat detection and log analysis using KQL.
 
 ## Part 1: Creating the Honeypot (Windows 10 VM)
 
@@ -104,6 +104,8 @@ I was able to see the failed login events appear, confirming successful log coll
 
 ### 1. Importing a GeoIP Watchlist
 I downloaded a CSV file with IP geolocation data and uploaded it to Sentinel as a Watchlist named `geoip`. This file contained over 54,000 rows of IP block information, allowing me to add geographic context to log data.
+
+ geoip-summarized.csv https://raw.githubusercontent.com/joshmadakor1/lognpacific-public/refs/heads/main/misc/geoip-summarized.csv 
 
 ### 2. Writing a KQL Query for Enrichment
 I wrote the following KQL query to join my event logs with the geolocation data:
