@@ -19,6 +19,8 @@ How:
   - **Port Range**: `*`
   - **Source/Destination**: Any
   - **Action**: Allow
+ 
+<img src="inbound rules .png" alt="Inbound Rules" width="500"> <img src="network security groups.png" alt="Network Security Groups" width="500"> 
 
 ### 3. Disabling the Firewall
 To ensure all incoming traffic reached the honeypot, I logged into the VM, opened the firewall settings (`wf.msc`), and turned off all profiles. This made the VM more vulnerable and observable.
@@ -27,6 +29,7 @@ Log in to the VM via RDP
 - Press `Win + R`, type `wf.msc`, press Enter
 - Go to **Properties** > Turn off firewall for all profiles
 ---
+<img src="disabling the firewall.png" alt="Disabling Windows Firewall" width="400">
 
 ## Part 2: Simulating Attacks
 
@@ -46,6 +49,8 @@ Inside the VM:
 
 ---
 
+<img src="event veiwer.png" alt="Event Viewer" width="400"> <img src="event viewer log.png" alt="Failed Log Entry" width="400"> <img src="Event viewer log with Details.png" alt="Log Details" width="400">
+
 ## Part 4: Forwarding Logs to Sentinel
 
 ### 1. Creating a Log Analytics Workspace
@@ -55,11 +60,17 @@ How:
 - Click **+ Create**
 - Name it and deploy
 
+<img src="Log analytics workspace.png" alt="Log Analytics Workspace" width="400">
+
+
 ### 2. Setting Up Microsoft Sentinel
 I then added Microsoft Sentinel to my LAW. This step introduced me to using a SIEM platform to monitor and respond to security threats.
 How:
 Go to **Microsoft Sentinel**
 - Click **+ Add** > Select your LAW > Create Sentinel instance
+
+<img src="setting up microsoft sentinel.png" alt="Setting up Sentinel" width="700">
+
 
 ### 3. Connecting the VM to Sentinel
 Using the "Windows Security Events via AMA" data connector, I created a Data Collection Rule and linked the VM to it. This enabled the automatic forwarding of Windows Security Events to Sentinel.
@@ -73,6 +84,7 @@ In Sentinel:
     - Select the LAW
     - Link the VM
     - Deploy
+<img src="security events Via ama.png" alt="Windows Security Events via AMA" width="400">
 
 ### 4. Verifying Log Flow
 To confirm everything was working, I queried the logs in Sentinel using:
@@ -83,6 +95,8 @@ SecurityEvent
 ```
 
 I was able to see the failed login events appear, confirming successful log collection.
+
+<img src="4625 Log query.png" alt="KQL Query for 4625" width="400">
 
 ---
 
@@ -114,7 +128,10 @@ I created a custom Workbook in Sentinel to visualize the attack data on a map. I
 ### 2. Visualizing Attacks
 Using the geo-enriched logs, I was able to see attacks plotted on a world map, which helped me understand where the most suspicious traffic was coming from. It was a great exercise in using visual tools to analyze security events.
 
-
+<h3>Demo Video</h3>
+<p>
+  <a href="assets/demo video.mov" target="_blank">Watch the Demo</a>
+</p
 
 ---
 
