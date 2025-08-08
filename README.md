@@ -29,7 +29,7 @@ Log in to the VM via RDP
 - Press `Win + R`, type `wf.msc`, press Enter
 - Go to **Properties** > Turn off firewall for all profiles
 ---
-<img src="disabling the firewall.png" alt="Disabling Windows Firewall" width="400">
+<img src="disabling the firewall.png" alt="Disabling Windows Firewall" width="500">
 
 ## Part 2: Simulating Attacks
 
@@ -49,7 +49,7 @@ Inside the VM:
 
 ---
 
-<img src="event veiwer.png" alt="Event Viewer" width="400"> <img src="event viewer log.png" alt="Failed Log Entry" width="400"> <img src="Event viewer log with Details.png" alt="Log Details" width="400">
+<img src="event veiwer.png" alt="Event Viewer" width="500"> <img src="event viewer log.png" alt="Failed Log Entry" width="500"> <img src="Event viewer log with Details.png" alt="Log Details" width="500">
 
 ## Part 4: Forwarding Logs to Sentinel
 
@@ -60,7 +60,7 @@ How:
 - Click **+ Create**
 - Name it and deploy
 
-<img src="Log analytics workspace.png" alt="Log Analytics Workspace" width="400">
+<img src="Log analytics workspace.png" alt="Log Analytics Workspace" width="500">
 
 
 ### 2. Setting Up Microsoft Sentinel
@@ -69,7 +69,7 @@ How:
 Go to **Microsoft Sentinel**
 - Click **+ Add** > Select your LAW > Create Sentinel instance
 
-<img src="setting up microsoft sentinel.png" alt="Setting up Sentinel" width="700">
+<img src="setting up microsoft sentinel.png" alt="Setting up Sentinel" width="500">
 
 
 ### 3. Connecting the VM to Sentinel
@@ -84,7 +84,7 @@ In Sentinel:
     - Select the LAW
     - Link the VM
     - Deploy
-<img src="security events Via ama.png" alt="Windows Security Events via AMA" width="400">
+<img src="security events Via ama.png" alt="Windows Security Events via AMA" width="500">
 
 ### 4. Verifying Log Flow
 To confirm everything was working, I queried the logs in Sentinel using:
@@ -96,7 +96,7 @@ SecurityEvent
 
 I was able to see the failed login events appear, confirming successful log collection.
 
-<img src="4625 Log query.png" alt="KQL Query for 4625" width="400">
+<img src="4625 Log query.png" alt="KQL Query for 4625" width="500">
 
 ---
 
@@ -128,11 +128,8 @@ I created a custom Workbook in Sentinel to visualize the attack data on a map. I
 ### 2. Visualizing Attacks
 Using the geo-enriched logs, I was able to see attacks plotted on a world map, which helped me understand where the most suspicious traffic was coming from. It was a great exercise in using visual tools to analyze security events.
 
-<h3>Demo Video</h3>
-<p>
-  <a href="assets/demo video.mov" target="_blank">Watch the Demo</a>
-</p
-
+<h3>Demo </h3>
+<img src="demo1.png" alt="demo1" width="500"> <img src="demo2.png" alt="demo1" width="500"> <img src="demo3.png" alt="demo3" width="500">
 ---
 
 ## ✅ What I Learned
