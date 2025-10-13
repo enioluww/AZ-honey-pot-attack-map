@@ -151,4 +151,3 @@ This project gave me hands-on experience with cloud security monitoring, and tau
 - [Microsoft Sentinel Docs](https://learn.microsoft.com/en-us/azure/sentinel/)
 - [KQL Language Reference](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)
 - [Cyber Range](https://skool.com/cyber-range)
-- [KC7 Cyber Labs](https://kc7cyber.com/)
